@@ -1,4 +1,4 @@
-import { lastNDays } from './dates';
+import { lastNDays } from './dates.js';
 
 export const WEARABLES_STORAGE_KEY = 'sankalp_wearables_v1';
 
