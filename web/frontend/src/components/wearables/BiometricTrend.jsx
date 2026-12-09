@@ -117,6 +117,8 @@ export default function BiometricTrend({ history = [], metric = 'sleepHours' }) 
     <div className="chart">
       <svg
         viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`${cfg.label} trend over the last ${history.length} days`}
         onPointerMove={handleMove}
         onPointerLeave={() => setHover(null)}
       >

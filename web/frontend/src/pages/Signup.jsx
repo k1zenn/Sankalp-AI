@@ -46,7 +46,11 @@ export default function Signup() {
           <h1>Create your account</h1>
           <p className="auth-subtitle">One check-in is enough to start.</p>
 
-          {error && <div className="alert alert-error">{error}</div>}
+          {error && (
+            <div className="alert alert-error" role="alert">
+              {error}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="auth-form">
             <div className="form-group">

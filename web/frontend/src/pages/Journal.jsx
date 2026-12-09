@@ -168,7 +168,11 @@ export default function Journal() {
         </button>
       }
     >
-      {error && <div className="alert alert-error">{error}</div>}
+      {error && (
+        <div className="alert alert-error" role="alert">
+          {error}
+        </div>
+      )}
 
       {isComposing && (
         <section className="panel">
@@ -269,6 +273,7 @@ export default function Journal() {
                 type="button"
                 className={`chip${activeTagIds.includes(tag.id) ? ' is-active' : ''}`}
                 style={{ '--chip-color': tag.color }}
+                aria-pressed={activeTagIds.includes(tag.id)}
                 onClick={() => toggleFilter(tag.id)}
               >
                 <i />
@@ -289,7 +294,7 @@ export default function Journal() {
               <li className="entry-card" key={entry.id}>
                 <div className="entry-head">
                   <h3>{entry.title}</h3>
-                  <time>{formatTimestamp(entry.created_at)}</time>
+                  <time dateTime={entry.created_at}>{formatTimestamp(entry.created_at)}</time>
                 </div>
 
                 <p className="entry-body">{entry.content}</p>

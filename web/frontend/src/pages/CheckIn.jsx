@@ -155,7 +155,11 @@ export default function CheckIn() {
         </>
       }
     >
-      {error && <div className="alert alert-error">{error}</div>}
+      {error && (
+        <div className="alert alert-error" role="alert">
+          {error}
+        </div>
+      )}
 
       <div className="panel-row is-lopsided">
         <section className="panel">
@@ -167,6 +171,7 @@ export default function CheckIn() {
             <input
               type="date"
               className="date-input"
+              aria-label="Select check-in date"
               value={day}
               max={todayISO()}
               onChange={(e) => selectDay(e.target.value || todayISO())}
@@ -192,7 +197,11 @@ export default function CheckIn() {
                 >
                   Use wearable energy ({todayMetrics.suggestedEnergy})
                 </button>
-                {wearableApplied && <p className="form-note is-good">{wearableApplied}</p>}
+                {wearableApplied && (
+                  <p className="form-note is-good" role="status" aria-live="polite">
+                    {wearableApplied}
+                  </p>
+                )}
               </div>
             )}
 
@@ -237,7 +246,11 @@ export default function CheckIn() {
                   Remove
                 </button>
               )}
-              {saved && <span className="form-note is-good">{saved}</span>}
+              {saved && (
+                <span className="form-note is-good" role="status" aria-live="polite">
+                  {saved}
+                </span>
+              )}
             </div>
           </form>
         </section>
@@ -265,6 +278,7 @@ export default function CheckIn() {
                       type="button"
                       title={`${formatDay(iso)}${entry ? ` · mood ${entry.mood_score}` : ' · no check-in'}`}
                       aria-label={`${formatDay(iso)}${entry ? `, mood ${entry.mood_score}` : ', no check-in'}`}
+                      aria-pressed={iso === day}
                       className={`day-cell${entry ? ' is-filled' : ''}${iso === day ? ' is-selected' : ''}`}
                       style={
                         entry ? { background: `var(--mood-${entry.mood_score})` } : undefined

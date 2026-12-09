@@ -48,7 +48,11 @@ export default function Login() {
           <h1>Welcome back</h1>
           <p className="auth-subtitle">Pick up where your last entry left off.</p>
 
-          {error && <div className="alert alert-error">{error}</div>}
+          {error && (
+            <div className="alert alert-error" role="alert">
+              {error}
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="auth-form">
             <div className="form-group">

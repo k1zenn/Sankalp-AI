@@ -123,7 +123,7 @@ export default function Wearables() {
 
       <section className="dashboard-stats">
         <article className="stat-card">
-          <span className="stat-icon">☾</span>
+          <span className="stat-icon" aria-hidden="true">☾</span>
           <div className="stat-info">
             <h3>{hasConnected ? formatDuration(todayMetrics?.sleepMinutes) : '—'}</h3>
             <p>
@@ -134,7 +134,7 @@ export default function Wearables() {
           </div>
         </article>
         <article className="stat-card">
-          <span className="stat-icon">♡</span>
+          <span className="stat-icon" aria-hidden="true">♡</span>
           <div className="stat-info">
             <h3>{hasConnected ? `${todayMetrics?.restingHr} bpm` : '—'}</h3>
             <p>
@@ -145,7 +145,7 @@ export default function Wearables() {
           </div>
         </article>
         <article className="stat-card">
-          <span className="stat-icon">∿</span>
+          <span className="stat-icon" aria-hidden="true">∿</span>
           <div className="stat-info">
             <h3>{hasConnected ? `${todayMetrics?.hrvMs} ms` : '—'}</h3>
             <p>
@@ -154,7 +154,7 @@ export default function Wearables() {
           </div>
         </article>
         <article className="stat-card">
-          <span className="stat-icon">⌖</span>
+          <span className="stat-icon" aria-hidden="true">⌖</span>
           <div className="stat-info">
             <h3>{hasConnected ? todayMetrics?.steps.toLocaleString() : '—'}</h3>
             <p>
@@ -292,11 +292,12 @@ export default function Wearables() {
                   : 'Connect a wearable above to view synced biometric trends.'}
               </p>
             </div>
-            <div className="range-switch">
+            <div className="range-switch" role="group" aria-label="Biometric metric">
               {METRIC_TABS.map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
+                  aria-pressed={metric === tab.id}
                   className={metric === tab.id ? 'is-active' : ''}
                   onClick={() => setMetric(tab.id)}
                 >

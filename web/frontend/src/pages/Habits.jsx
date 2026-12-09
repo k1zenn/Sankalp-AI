@@ -126,7 +126,11 @@ export default function Habits() {
         </label>
       }
     >
-      {error && <div className="alert alert-error">{error}</div>}
+      {error && (
+        <div className="alert alert-error" role="alert">
+          {error}
+        </div>
+      )}
 
       <section className="panel">
         <div className="panel-head">
@@ -173,6 +177,7 @@ export default function Habits() {
                   className={`swatch${draft.color === color ? ' is-active' : ''}`}
                   style={{ background: color }}
                   aria-label={`Use colour ${color}`}
+                  aria-pressed={draft.color === color}
                   onClick={() => setDraft({ ...draft, color })}
                 />
               ))}
@@ -319,6 +324,7 @@ function HabitEditor({ habit, onSave, onDelete }) {
               className={`swatch${color === option ? ' is-active' : ''}`}
               style={{ background: option }}
               aria-label={`Use colour ${option}`}
+              aria-pressed={color === option}
               onClick={() => setColor(option)}
             />
           ))}

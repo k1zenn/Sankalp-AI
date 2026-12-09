@@ -82,7 +82,11 @@ export default function Dashboard() {
           </p>
         </header>
 
-        {error && <div className="alert alert-error">{error}</div>}
+        {error && (
+          <div className="alert alert-error" role="alert">
+            {error}
+          </div>
+        )}
 
         {isLoading && !summary ? (
           <div className="page-loader">
@@ -93,28 +97,28 @@ export default function Dashboard() {
             <>
               <section className="dashboard-stats">
                 <article className="stat-card">
-                  <span className="stat-icon">◎</span>
+                  <span className="stat-icon" aria-hidden="true">◎</span>
                   <div className="stat-info">
                     <h3>{summary.average_mood?.toFixed(1) ?? '—'}</h3>
                     <p>Average mood</p>
                   </div>
                 </article>
                 <article className="stat-card">
-                  <span className="stat-icon">◇</span>
+                  <span className="stat-icon" aria-hidden="true">◇</span>
                   <div className="stat-info">
                     <h3>{summary.average_energy?.toFixed(1) ?? '—'}</h3>
                     <p>Average energy</p>
                   </div>
                 </article>
                 <article className="stat-card">
-                  <span className="stat-icon">✦</span>
+                  <span className="stat-icon" aria-hidden="true">✦</span>
                   <div className="stat-info">
                     <h3>{streak?.longest_streak ?? 0}</h3>
                     <p>Longest streak</p>
                   </div>
                 </article>
                 <article className="stat-card">
-                  <span className="stat-icon">✎</span>
+                  <span className="stat-icon" aria-hidden="true">✎</span>
                   <div className="stat-info">
                     <h3>{summary.journal_count}</h3>
                     <p>Journal entries</p>
@@ -131,11 +135,12 @@ export default function Dashboard() {
                       {summary.checkin_count === 1 ? '' : 's'} · {consistency}% of days
                     </p>
                   </div>
-                  <div className="range-switch">
+                  <div className="range-switch" role="group" aria-label="Time range">
                     {RANGES.map((range) => (
                       <button
                         key={range}
                         type="button"
+                        aria-pressed={range === days}
                         className={range === days ? 'is-active' : ''}
                         onClick={() => setDays(range)}
                       >
