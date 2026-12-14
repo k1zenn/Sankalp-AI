@@ -6,6 +6,7 @@ import { WearableIcon } from '../components/wearables/WearableIcon';
 import ScoreScale from '../components/wellness/ScoreScale';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useWearables } from '../hooks/useWearables';
+import { buildGoogleCalendarLink } from '../utils/calendar';
 import { formatDay, lastNDays, relativeDayLabel, todayISO } from '../utils/dates';
 import { formatDuration } from '../utils/wearables';
 
@@ -36,6 +37,17 @@ export default function CheckIn() {
   );
   const existing = byDate[day] ?? null;
   const strip = useMemo(() => lastNDays(HISTORY_DAYS), []);
+  const checkInUrl = typeof window !== 'undefined' ? `${window.location.origin}/checkin` : '';
+  const calendarHref = useMemo(
+    () =>
+      buildGoogleCalendarLink({
+        title: 'Daily Sankalp Check-in',
+        details: checkInUrl
+          ? `Log your daily mood and energy in Sankalp: ${checkInUrl}`
+          : 'Log your daily mood and energy in Sankalp.',
+      }),
+    [checkInUrl]
+  );
 
   const fillForm = (checkin) => {
     setMood(checkin?.mood_score ?? 3);
@@ -123,9 +135,24 @@ export default function CheckIn() {
           : 'One check-in starts a streak.'
       }
       actions={
-        <Link to="/dashboard" className="btn btn-ghost btn-sm">
-          Back to dashboard
-        </Link>
+        <>
+          <a
+            href={calendarHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline btn-sm"
+            title="Schedule a daily check-in reminder in Google Calendar"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="3" stroke="currentColor" strokeWidth="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            Add to Google Calendar
+          </a>
+          <Link to="/dashboard" className="btn btn-ghost btn-sm">
+            Back to dashboard
+          </Link>
+        </>
       }
     >
       {error && <div className="alert alert-error">{error}</div>}
