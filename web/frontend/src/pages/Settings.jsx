@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { usersApi } from '../api/users';
 import PageShell from '../components/layout/PageShell';
+import { SyncIcon, WearableIcon } from '../components/wearables/WearableIcon';
 import { useAuth } from '../hooks/useAuth';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useWearables } from '../hooks/useWearables';
 import { clearTokens } from '../utils/storage';
 import { validatePassword } from '../utils/validators';
+import { formatRelativeSync } from '../utils/wearables';
 
 const COUNT_LABELS = {
   checkins: 'Check-ins',
@@ -47,6 +51,8 @@ export default function Settings() {
       <ProfileSection user={user} onSaved={refreshUser} />
 
       <PasswordSection />
+
+      <WearablesSection />
 
       <DataSection counts={counts} />
 
@@ -205,6 +211,85 @@ function PasswordSection() {
           {status && <span className="form-note is-good">{status}</span>}
         </div>
       </form>
+    </section>
+  );
+}
+
+function WearablesSection() {
+  const {
+    connectedProviders,
+    primaryDevice,
+    preferences,
+    syncingId,
+    syncAll,
+    updatePreferences,
+  } = useWearables();
+
+  return (
+    <section className="panel">
+      <div className="panel-head">
+        <div>
+          <h2>Fitbit &amp; wearables</h2>
+          <p>
+            Simulated wearable connections stored locally in your browser for preview.
+          </p>
+        </div>
+        <Link to="/wearables" className="btn btn-outline btn-sm">
+          Open Wearable Hub
+        </Link>
+      </div>
+
+      {connectedProviders.length ? (
+        <div className="wearable-settings-row">
+          <div className="wearable-settings-devices">
+            {connectedProviders.map((device) => (
+              <div key={device.id} className="wearable-settings-pill">
+                <span style={{ color: device.accent }}>
+                  <WearableIcon providerId={device.id} size={18} />
+                </span>
+                <div>
+                  <strong>{device.model}</strong>
+                  <span>Synced {formatRelativeSync(device.lastSyncedAt)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            disabled={syncingId !== null}
+            onClick={syncAll}
+          >
+            <SyncIcon size={13} spinning={syncingId !== null} />
+            {syncingId ? 'Syncing…' : 'Sync now'}
+          </button>
+        </div>
+      ) : (
+        <p className="form-note" style={{ marginBottom: 'var(--sp-4)' }}>
+          No wearables connected. Visit the Wearable Hub to pair Fitbit, Apple Watch, Garmin,
+          or Oura.
+        </p>
+      )}
+
+      <div className="wearable-settings-toggles">
+        <label className="toggle-inline">
+          <input
+            type="checkbox"
+            checked={preferences.suggestCheckInEnergy}
+            onChange={(e) => updatePreferences({ suggestCheckInEnergy: e.target.checked })}
+          />
+          Suggest check-in energy from {primaryDevice?.name || 'wearable'} readiness
+        </label>
+        <label className="toggle-inline">
+          <input
+            type="checkbox"
+            checked={preferences.showOnDashboard}
+            onChange={(e) => updatePreferences({ showOnDashboard: e.target.checked })}
+          />
+          Show wearable snapshot on Dashboard
+        </label>
+      </div>
     </section>
   );
 }

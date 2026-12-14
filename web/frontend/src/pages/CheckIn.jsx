@@ -2,9 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { checkinApi } from '../api/wellness';
 import PageShell from '../components/layout/PageShell';
+import { WearableIcon } from '../components/wearables/WearableIcon';
 import ScoreScale from '../components/wellness/ScoreScale';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useWearables } from '../hooks/useWearables';
 import { formatDay, lastNDays, relativeDayLabel, todayISO } from '../utils/dates';
+import { formatDuration } from '../utils/wearables';
 
 const MOOD_LABELS = ['Rough', 'Low', 'Okay', 'Good', 'Great'];
 const ENERGY_LABELS = ['Drained', 'Tired', 'Steady', 'Lively', 'Charged'];
@@ -12,6 +15,7 @@ const HISTORY_DAYS = 35;
 
 export default function CheckIn() {
   useDocumentTitle('Check-in');
+  const { primaryDevice, todayMetrics, preferences } = useWearables();
   const [day, setDay] = useState(todayISO);
   const [history, setHistory] = useState([]);
   const [streak, setStreak] = useState(null);
@@ -24,6 +28,7 @@ export default function CheckIn() {
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
   const [saved, setSaved] = useState('');
+  const [wearableApplied, setWearableApplied] = useState('');
 
   const byDate = useMemo(
     () => Object.fromEntries(history.map((c) => [c.checkin_date, c])),
@@ -58,7 +63,16 @@ export default function CheckIn() {
   const selectDay = (iso) => {
     setDay(iso);
     setSaved('');
+    setWearableApplied('');
     fillForm(byDate[iso]);
+  };
+
+  const applyWearableEnergy = () => {
+    if (!todayMetrics) return;
+    setEnergy(todayMetrics.suggestedEnergy);
+    setWearableApplied(
+      `Energy set to ${todayMetrics.suggestedEnergy}/5 from ${primaryDevice?.model || 'wearable'} readiness.`
+    );
   };
 
   const run = async (action, doneMessage, failMessage) => {
@@ -133,6 +147,28 @@ export default function CheckIn() {
           </div>
 
           <form onSubmit={handleSave} className="checkin-form">
+            {day === todayISO() && primaryDevice && preferences.suggestCheckInEnergy && todayMetrics && (
+              <div className="wearable-checkin-hint">
+                <div className="wearable-checkin-info">
+                  <span style={{ color: primaryDevice.accent }}>
+                    <WearableIcon providerId={primaryDevice.id} size={17} />
+                  </span>
+                  <span>
+                    <strong>{primaryDevice.model}</strong> · {formatDuration(todayMetrics.sleepMinutes)} sleep ·{' '}
+                    {todayMetrics.hrvMs} ms HRV · Readiness {todayMetrics.readiness}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={applyWearableEnergy}
+                >
+                  Use wearable energy ({todayMetrics.suggestedEnergy})
+                </button>
+                {wearableApplied && <p className="form-note is-good">{wearableApplied}</p>}
+              </div>
+            )}
+
             <div className="form-group">
               <label>Mood</label>
               <ScoreScale name="Mood" value={mood} labels={MOOD_LABELS} onChange={setMood} />

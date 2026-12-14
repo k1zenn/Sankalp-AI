@@ -10,6 +10,7 @@ import Login from '../pages/Login';
 import NotFound from '../pages/NotFound';
 import Settings from '../pages/Settings';
 import Signup from '../pages/Signup';
+import Wearables from '../pages/Wearables';
 import ProtectedRoute from './ProtectedRoute';
 
 const PROTECTED_PAGES = [
@@ -18,6 +19,7 @@ const PROTECTED_PAGES = [
   ['/journal', Journal],
   ['/habits', Habits],
   ['/insights', Insights],
+  ['/wearables', Wearables],
   ['/chat', Chat],
   ['/settings', Settings],
 ];

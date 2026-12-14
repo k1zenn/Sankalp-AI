@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const PUBLIC_PAGES = ['/', '/login', '/signup'];
-const PRIVATE_PAGES = ['/dashboard', '/checkin', '/journal', '/habits', '/insights', '/chat', '/settings'];
+const PRIVATE_PAGES = ['/dashboard', '/checkin', '/journal', '/habits', '/insights', '/wearables', '/chat', '/settings'];
 
 // On Vercel the production domain is known at build time; SITE_URL overrides it.
 const siteUrl = (

@@ -2,16 +2,26 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useWearables } from '../hooks/useWearables';
 import { dashboardApi, checkinApi } from '../api/wellness';
 import Navbar from '../components/layout/Navbar';
 import MoodTrend from '../components/charts/MoodTrend';
 import StreakRing from '../components/charts/StreakRing';
+import { SyncIcon, WearableIcon } from '../components/wearables/WearableIcon';
+import { formatDuration, formatRelativeSync } from '../utils/wearables';
 
 const RANGES = [7, 30, 90];
 
 export default function Dashboard() {
   useDocumentTitle('Dashboard');
   const { user } = useAuth();
+  const {
+    primaryDevice,
+    todayMetrics,
+    preferences,
+    syncingId,
+    syncAll,
+  } = useWearables();
   const [days, setDays] = useState(30);
   const [summary, setSummary] = useState(null);
   const [streak, setStreak] = useState(null);
@@ -210,6 +220,86 @@ export default function Dashboard() {
                 </section>
               </div>
 
+              {preferences.showOnDashboard && (
+                <section className="panel wearable-dash-panel">
+                  <div className="panel-head">
+                    <div className="wearable-dash-title">
+                      {primaryDevice ? (
+                        <span
+                          className="wearable-badge-icon"
+                          style={{ color: primaryDevice.accent }}
+                        >
+                          <WearableIcon providerId={primaryDevice.id} size={20} />
+                        </span>
+                      ) : (
+                        <span className="wearable-badge-icon">
+                          <WearableIcon providerId="fitbit" size={20} />
+                        </span>
+                      )}
+                      <div>
+                        <h2>
+                          {primaryDevice
+                            ? `${primaryDevice.model} · Wearable sync`
+                            : 'Fitbit & wearable sync'}
+                        </h2>
+                        <p>
+                          {primaryDevice
+                            ? `Synced ${formatRelativeSync(primaryDevice.lastSyncedAt)} · simulated local preview`
+                            : 'Pair Fitbit, Apple Watch, Garmin, or Oura to track sleep, HR, and steps.'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="wearable-dash-actions">
+                      {primaryDevice && (
+                        <button
+                          type="button"
+                          className="btn btn-outline btn-sm"
+                          disabled={syncingId !== null}
+                          onClick={syncAll}
+                        >
+                          <SyncIcon size={13} spinning={syncingId !== null} />
+                          {syncingId ? 'Syncing…' : 'Sync'}
+                        </button>
+                      )}
+                      <Link to="/wearables" className="btn btn-ghost btn-sm">
+                        {primaryDevice ? 'Manage' : 'Connect'}
+                      </Link>
+                    </div>
+                  </div>
+
+                  {primaryDevice && todayMetrics ? (
+                    <div className="wearable-dash-metrics">
+                      <div>
+                        <span>Sleep</span>
+                        <strong>{formatDuration(todayMetrics.sleepMinutes)}</strong>
+                        <em>Score {todayMetrics.sleepScore}</em>
+                      </div>
+                      <div>
+                        <span>Resting HR</span>
+                        <strong>{todayMetrics.restingHr} bpm</strong>
+                        <em>Readiness {todayMetrics.readiness}</em>
+                      </div>
+                      <div>
+                        <span>HRV</span>
+                        <strong>{todayMetrics.hrvMs} ms</strong>
+                        <em>Overnight avg</em>
+                      </div>
+                      <div>
+                        <span>Steps</span>
+                        <strong>{todayMetrics.steps.toLocaleString()}</strong>
+                        <em>{todayMetrics.activeMinutes} active min</em>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="empty-state">
+                      No wearable connected right now.{' '}
+                      <Link to="/wearables">Pair Fitbit or another wearable</Link>.
+                    </div>
+                  )}
+                </section>
+              )}
+
               <section className="dashboard-actions">
                 <h2>Quick actions</h2>
                 <div className="actions-grid">
@@ -232,6 +322,11 @@ export default function Dashboard() {
                     <span className="action-icon">◈</span>
                     <h3>See the patterns</h3>
                     <p>What actually moves your mood, measured.</p>
+                  </Link>
+                  <Link to="/wearables" className="action-card">
+                    <span className="action-icon">⌚</span>
+                    <h3>Wearable sync</h3>
+                    <p>Pair Fitbit or check today&rsquo;s sleep &amp; HRV.</p>
                   </Link>
                   <Link to="/chat" className="action-card">
                     <span className="action-icon">✧</span>

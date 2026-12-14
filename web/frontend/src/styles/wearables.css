@@ -1,0 +1,673 @@
+/* =========================================================
+   App navigation spacing with 6 links
+   ========================================================= */
+
+@media (max-width: 1080px) {
+  .site-nav.is-app .nav-cluster { gap: var(--sp-3); }
+  .site-nav.is-app .nav-link { font-size: 0.78rem; }
+}
+
+.nav-mobile-strip {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .site-nav.is-app { grid-template-columns: auto 1fr; }
+  .site-nav.is-app .nav-cluster.is-left { display: none; }
+  .site-nav.is-app .nav-cluster.is-right .nav-link { display: none; }
+
+  .nav-mobile-strip {
+    display: flex;
+    gap: var(--sp-2);
+    overflow-x: auto;
+    width: min(100% - 2.5rem, var(--shell-max));
+    margin-inline: auto;
+    padding-bottom: var(--sp-2);
+    scrollbar-width: none;
+  }
+
+  .nav-mobile-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-mobile-link {
+    flex: none;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+    background: var(--bg-elevated);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .nav-mobile-link.is-current {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--text);
+  }
+}
+
+/* =========================================================
+   Wearables Hub & Sync UI
+   ========================================================= */
+
+.wearable-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.wearable-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--bg-solid);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.wearable-status-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.wearable-status-pill.is-live {
+  border-color: color-mix(in srgb, var(--success) 40%, var(--border));
+  color: var(--text);
+}
+
+.wearable-status-pill.is-live i {
+  background: var(--success);
+  box-shadow: 0 0 0 3px var(--success-soft);
+}
+
+.wearable-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 0.7rem 1rem;
+  margin-bottom: var(--sp-5);
+  border: 1px solid color-mix(in srgb, var(--brand) 32%, var(--border));
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--brand-soft) 55%, var(--bg-solid));
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.wearable-banner-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.wearable-count-note {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.wearable-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: var(--sp-4);
+}
+
+.wearable-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--bg-solid);
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+.wearable-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.wearable-card.is-connected {
+  border-color: color-mix(in srgb, var(--provider-accent, var(--brand)) 45%, var(--border));
+  background:
+    radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--provider-accent, var(--brand)) 9%, transparent) 0%, transparent 55%),
+    var(--bg-solid);
+}
+
+.wearable-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.wearable-card-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.wearable-badge-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-sunken);
+  color: var(--brand);
+}
+
+.wearable-card-brand h3 {
+  font-size: var(--step-0);
+  line-height: 1.2;
+}
+
+.wearable-model-sub {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.wearable-state-chip {
+  padding: 0.2rem 0.58rem;
+  border-radius: var(--r-pill);
+  background: var(--bg-sunken);
+  color: var(--text-faint);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.wearable-state-chip.is-connected {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.wearable-card-desc {
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.wearable-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.wearable-scope-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.wearable-scope-pills span {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--bg-sunken);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.wearable-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: var(--sp-2);
+}
+
+.wearable-card-actions .btn-sm {
+  padding: 0.4rem 0.74rem;
+}
+
+@media (min-width: 960px) {
+  .dashboard-actions .actions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.wearable-legend-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  margin-right: 0.4rem;
+}
+
+/* ---- Sleep & Readiness panel ---- */
+
+.wearable-readiness-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.wearable-readiness-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+}
+
+@media (max-width: 520px) {
+  .wearable-readiness-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.wearable-readiness-title {
+  font-size: var(--step-0);
+  margin-bottom: var(--sp-2);
+}
+
+.wearable-readiness-note {
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  margin-bottom: var(--sp-3);
+  line-height: 1.55;
+}
+
+.sleep-stages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--border);
+}
+
+.sleep-stage-bar {
+  display: flex;
+  height: 12px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background: var(--bg-sunken);
+  gap: 2px;
+}
+
+.stage-deep { background: var(--violet-700); }
+.stage-rem { background: #00b0b9; }
+.stage-light { background: var(--violet-300); }
+.stage-awake { background: var(--accent-peach); }
+
+.sleep-stage-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+@media (max-width: 480px) {
+  .sleep-stage-legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sleep-stage-legend li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.sleep-stage-legend i {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.sleep-stage-legend strong {
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+/* ---- Preferences & Activity log ---- */
+
+.wearable-pref-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.wearable-pref-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-solid);
+  cursor: pointer;
+}
+
+.wearable-pref-item strong {
+  display: block;
+  font-size: var(--step--1);
+}
+
+.wearable-pref-item span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.wearable-pref-item input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--brand);
+}
+
+.wearable-log-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.wearable-log-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.wearable-log-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.wearable-log-badge {
+  width: 9px;
+  height: 9px;
+  margin-top: 0.42rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.wearable-log-badge.is-synced,
+.wearable-log-badge.is-connected {
+  background: var(--success);
+}
+
+.wearable-log-badge.is-disconnected {
+  background: var(--danger);
+}
+
+.wearable-log-body p {
+  font-size: var(--step--1);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.wearable-log-body span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.74rem;
+  color: var(--text-faint);
+}
+
+/* ---- Cross-page widgets ---- */
+
+.wearable-dash-panel {
+  margin-top: var(--sp-5);
+}
+
+.wearable-dash-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.wearable-dash-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.wearable-dash-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--sp-3);
+}
+
+.wearable-dash-metrics > div {
+  padding: var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-solid);
+}
+
+.wearable-dash-metrics span {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.wearable-dash-metrics strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.1;
+}
+
+.wearable-dash-metrics em {
+  display: block;
+  margin-top: 0.25rem;
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
+
+.wearable-checkin-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 0.75rem 0.9rem;
+  margin-bottom: var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-sunken);
+}
+
+.wearable-checkin-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.wearable-checkin-info strong {
+  color: var(--text);
+}
+
+.wearable-checkin-hint .form-note {
+  width: 100%;
+}
+
+.wearable-settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.wearable-settings-devices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.wearable-settings-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-solid);
+}
+
+.wearable-settings-pill strong {
+  display: block;
+  font-size: var(--step--1);
+  line-height: 1.2;
+}
+
+.wearable-settings-pill span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.wearable-settings-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+/* ---- Modal ---- */
+
+.wearable-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+  background: rgba(12, 8, 28, 0.58);
+  backdrop-filter: blur(8px);
+}
+
+.wearable-modal {
+  width: min(100%, 510px);
+  max-height: calc(100svh - 2rem);
+  overflow-y: auto;
+  padding: var(--sp-6);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-solid);
+  box-shadow: var(--shadow-lg);
+}
+
+.wearable-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+
+.wearable-modal-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.wearable-modal-brand h2 {
+  font-size: var(--step-1);
+  margin-top: 0.15rem;
+}
+
+.wearable-sim-note {
+  padding: 0.6rem 0.8rem;
+  margin-bottom: var(--sp-4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--bg-sunken);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.wearable-scope-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+@media (max-width: 460px) {
+  .wearable-scope-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wearable-scope-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg-sunken);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.wearable-scope-item.is-checked {
+  border-color: var(--provider-accent, var(--brand));
+  color: var(--text);
+}
+
+.wearable-scope-item input {
+  accent-color: var(--provider-accent, var(--brand));
+}
+
+.wearable-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.65rem 0.85rem;
+  margin-bottom: var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--brand-soft);
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.wearable-modal-actions {
+  margin-top: var(--sp-5);
+}
+
+.is-spinning {
+  animation: spin 0.9s linear infinite;
+}

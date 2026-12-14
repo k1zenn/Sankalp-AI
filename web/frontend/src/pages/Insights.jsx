@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { insightsApi } from '../api/wellness';
 import PageShell from '../components/layout/PageShell';
+import { WearableIcon } from '../components/wearables/WearableIcon';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useWearables } from '../hooks/useWearables';
 
 const RANGES = [30, 90, 180];
 
@@ -14,6 +16,7 @@ const format = (value) => (value == null ? '—' : value.toFixed(1));
 
 export default function Insights() {
   useDocumentTitle('Insights');
+  const { primaryDevice, history, preferences } = useWearables();
   const [days, setDays] = useState(30);
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -38,6 +41,37 @@ export default function Insights() {
     (a, b) => (b.delta ?? -Infinity) - (a.delta ?? -Infinity)
   );
   const maxBucket = Math.max(1, ...(data?.mood_distribution || []).map((b) => b.count));
+
+  const wearableSignals = useMemo(() => {
+    if (!history.length) return [];
+    const avgReadiness = (subset) =>
+      subset.length ? subset.reduce((s, d) => s + d.readiness, 0) / subset.length : null;
+    const toScale = (r) => (r == null ? null : Math.min(5, Math.max(1, 1 + ((r - 50) / 46) * 4)));
+
+    const buildSignal = (id, label, color, predicate) => {
+      const met = history.filter(predicate);
+      const missed = history.filter((d) => !predicate(d));
+      const high = toScale(avgReadiness(met));
+      const low = toScale(avgReadiness(missed));
+      const delta = high != null && low != null ? high - low : null;
+      return {
+        id,
+        label,
+        color,
+        metDays: met.length,
+        missedDays: missed.length,
+        high,
+        low,
+        delta,
+      };
+    };
+
+    return [
+      buildSignal('sleep', 'Sleep ≥ 7h 30m', '#00b0b9', (d) => d.sleepMinutes >= 450),
+      buildSignal('steps', 'Steps ≥ 8,000', '#10b981', (d) => d.steps >= 8000),
+      buildSignal('hrv', 'HRV ≥ 60 ms', '#8b5cf6', (d) => d.hrvMs >= 60),
+    ];
+  }, [history]);
 
   return (
     <PageShell
@@ -256,6 +290,76 @@ export default function Insights() {
                 </div>
               )}
             </section>
+
+            {primaryDevice && preferences.showOnInsights && wearableSignals.length > 0 && (
+              <section className="panel">
+                <div className="panel-head">
+                  <div className="wearable-dash-title">
+                    <span
+                      className="wearable-badge-icon"
+                      style={{ color: primaryDevice.accent }}
+                    >
+                      <WearableIcon providerId={primaryDevice.id} size={20} />
+                    </span>
+                    <div>
+                      <h2>Wearable biometric patterns</h2>
+                      <p>
+                        Simulated 14-day recovery correlation from {primaryDevice.model} (preview
+                        only).
+                      </p>
+                    </div>
+                  </div>
+                  <Link to="/wearables" className="btn btn-ghost btn-sm">
+                    Wearables
+                  </Link>
+                </div>
+
+                <ul className="impact-list">
+                  {wearableSignals.map((sig) => (
+                    <li key={sig.id} style={{ '--habit-color': sig.color }}>
+                      <div className="impact-head">
+                        <span className="impact-name">
+                          <i />
+                          {sig.label}
+                        </span>
+                        {sig.delta == null ? (
+                          <span className="delta is-none">not enough days</span>
+                        ) : (
+                          <span className={`delta${sig.delta >= 0 ? ' is-up' : ' is-down'}`}>
+                            {sig.delta >= 0 ? '+' : ''}
+                            {sig.delta.toFixed(1)}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="impact-bars">
+                        <div className="impact-bar">
+                          <span className="impact-label">Target met ({sig.metDays}d)</span>
+                          <span className="impact-track">
+                            <i
+                              className="is-done"
+                              style={{ width: `${moodToPercent(sig.high)}%` }}
+                            />
+                          </span>
+                          <span className="impact-value">{format(sig.high)}</span>
+                        </div>
+
+                        <div className="impact-bar">
+                          <span className="impact-label">Below ({sig.missedDays}d)</span>
+                          <span className="impact-track">
+                            <i
+                              className="is-missed"
+                              style={{ width: `${moodToPercent(sig.low)}%` }}
+                            />
+                          </span>
+                          <span className="impact-value">{format(sig.low)}</span>
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </>
         )
       )}
